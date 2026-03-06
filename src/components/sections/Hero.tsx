@@ -4,16 +4,20 @@ import { motion } from "framer-motion";
 import { ArrowRight, Brush } from "lucide-react";
 import Link from "next/link";
 
+import { Canvas } from "@react-three/fiber";
+import { PaintSplashes } from "./Scene3D";
+
 export function Hero() {
     return (
         <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-soft-cream pt-20">
-            {/* Abstract Background Elements */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden">
-                {/* We use CSS gradients and blurs to simulate abstract paint splashes */}
-                <div className="absolute top-1/4 -left-20 w-96 h-96 bg-deep-purple/20 rounded-full mix-blend-multiply filter blur-[100px] animate-blob" />
-                <div className="absolute top-1/3 -right-20 w-96 h-96 bg-creative-orange/20 rounded-full mix-blend-multiply filter blur-[100px] animate-blob animation-delay-2000" />
-                <div className="absolute -bottom-32 left-1/3 w-96 h-96 bg-sky-blue/20 rounded-full mix-blend-multiply filter blur-[100px] animate-blob animation-delay-4000" />
+            {/* 3D WebGL Background Canvas */}
+            <div className="absolute inset-0 pointer-events-none z-0 opacity-80">
+                <Canvas camera={{ position: [0, 0, 15], fov: 50 }}>
+                    <PaintSplashes />
+                </Canvas>
             </div>
+            {/* Soft falloff gradient over the 3D scene to ensure text legibility */}
+            <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-soft-cream/40 via-transparent to-soft-cream" />
 
             <div className="container relative z-10 mx-auto px-4 md:px-8 flex flex-col items-center text-center">
                 <motion.div
